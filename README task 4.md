@@ -1,6 +1,6 @@
 # TASK 4 OPTIMIZATION MODEL
 
-Author: Bisma yb
+Author: Mohammed Talib
 
 
 Domain:Data Science
