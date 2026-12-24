@@ -1,36 +1,20 @@
-# Task 4: Delivery Route Optimization
+# Vehicle Routing Optimization (Integer Linear Programming)
 
-**EliteTech Data Science Internship** · Author: Mohammed Talib
+Plans routes for vehicles of capacity 15 to serve 5 customers from one depot with minimum total distance, using Python and PuLP.
 
-Finds the shortest delivery routes from one depot to 5 customers with limited vehicle capacity, using integer linear programming in Python (PuLP).
+**Result (optimal):** total distance **180** with 3 vehicles.
 
-## Problem
-
-- **Decision:** which roads each route uses
-- **Objective:** minimise total distance
-- **Constraints:** each customer visited once, vehicle limit, capacity limit
-
-## Results
-
-| Vehicles × capacity | Feasible | Total distance |
+| Vehicle | Route (0 = depot) | Load |
 |---|---|---|
-| 2 × 15 | No (demand is 36) | - |
-| 3 × 15 | Yes | 180 |
-| 4 × 15 | Yes | 180 (only 3 used) |
-| 2 × 20 | Yes | 160 (about 11% less) |
+| 1 | 0 → 2 → 0 | 10 |
+| 2 | 0 → 4 → 1 → 0 | 12 |
+| 3 | 0 → 5 → 3 → 0 | 14 |
 
-## Why it is useful
+**Model:** binary route variables; each customer entered and left once; at most 3 vehicles; load constraints for capacity and to prevent disconnected loops.
 
-Delivery businesses can test how fleet size and vehicle capacity affect distance before spending money.
-
-## Limitations
-
-A small example with made-up distances and demand. Vehicle costs and time windows are not included.
-
-## Run
+Demand is 36, so two vehicles (capacity 30) cannot serve everyone.
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook Task-4_Optimization.ipynb
+python optimization.py
 ```
-
