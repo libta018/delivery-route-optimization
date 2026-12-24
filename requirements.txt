@@ -1,1 +1,4 @@
 pulp<4
+pandas
+matplotlib
+notebook
